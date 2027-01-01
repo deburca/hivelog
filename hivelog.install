@@ -5,6 +5,8 @@
  * Install, update and uninstall functions for the HiveLog module.
  */
 
+use Drupal\Component\Utility\DeprecationHelper;
+use Drupal\Core\Field\FieldPurger;
 use Drupal\hivelog\Entity\Apiary;
 use Drupal\hivelog\Entity\CalendarAction;
 use Drupal\hivelog\Entity\HarvestYield;
@@ -13,6 +15,7 @@ use Drupal\hivelog\Entity\HiveActionLog;
 use Drupal\hivelog\Entity\HiveInspection;
 use Drupal\hivelog\Entity\InventoryItem;
 use Drupal\hivelog\Entity\InventoryPurchase;
+use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
 
 /**
@@ -1522,4 +1525,35 @@ function hivelog_update_10043() {
   }
   \Drupal::entityTypeManager()->clearCachedDefinitions();
   return t('Disease signs now allow several values; @count existing values kept.', ['@count' => count($old)]);
+}
+
+/**
+ * Restores the stored schema of the inspection's disease signs.
+ *
+ * Task 0308. hivelog_update_10043() replaced a field that held data, so core
+ * queued the old one for purging. Purging it deletes the stored schema by field
+ * name, which by then belongs to the new field, leaving the status report with
+ * "The Disease signs field needs to be updated". Finish the purge first, then
+ * write the schema again. The table and its values are not touched.
+ */
+function hivelog_update_10044(&$sandbox) {
+  $repository = \Drupal::service('entity_field.deleted_fields_repository');
+  foreach ($repository->getFieldStorageDefinitions() as $id => $storage) {
+    if ($storage->getTargetEntityTypeId() === 'hive_inspection' && $storage->getName() === 'disease_signs') {
+      DeprecationHelper::backwardsCompatibleCall(
+        \Drupal::VERSION,
+        '11.4.0',
+        fn() => \Drupal::service(FieldPurger::class)->purgeBatch(100, $id),
+        fn() => field_purge_batch(100, $id),
+      );
+      // Come back until the old field has gone.
+      $sandbox['#finished'] = 0;
+      return NULL;
+    }
+  }
+  $sandbox['#finished'] = 1;
+
+  $current = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions('hive_inspection')['disease_signs'];
+  \Drupal::entityDefinitionUpdateManager()->updateFieldStorageDefinition($current);
+  return t('Restored the stored definition of disease signs.');
 }

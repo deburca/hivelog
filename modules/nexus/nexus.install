@@ -19,7 +19,10 @@ use Drupal\user\Entity\Role;
 function nexus_update_10001(&$sandbox) {
   $permissions = ['edit own ai provider config', 'delete own ai provider config'];
   foreach (Role::loadMultiple() as $role) {
-    user_role_revoke_permissions($role->id(), $permissions);
+    foreach ($permissions as $permission) {
+      $role->revokePermission($permission);
+    }
+    $role->save();
   }
 
   return t('Revoked the removed edit own/delete own ai provider config permissions from every role.');

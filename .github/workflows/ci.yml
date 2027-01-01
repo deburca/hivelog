@@ -198,6 +198,13 @@ jobs:
             --working-dir=drupal-project
           composer config allow-plugins.cweagans/composer-patches true \
             --working-dir=drupal-project
+          # Core 11.5.1 asks for masterminds/html5 ~2.12.0, which Composer
+          # blocks for security advisories, so install the fixed release in
+          # its place. Remove once recommended-project moves past 11.5.1.
+          composer require "masterminds/html5:2.14.0 as 2.12.0" \
+            --working-dir=drupal-project --no-update
+          composer update --working-dir=drupal-project \
+            --no-install --no-interaction --no-progress
 
       - name: Register hivelog as a path repository
         working-directory: drupal-project
@@ -219,7 +226,7 @@ jobs:
       - name: Install Drupal project (with hivelog + geofield + leaflet)
         working-directory: drupal-project
         run: |
-          composer require hivelog/hivelog:@dev drush/drush \
+          composer require hivelog/hivelog:@dev drush/drush:^13 \
             --no-interaction --no-progress --prefer-dist
           # drupal/core-dev brings PHPUnit and the testing framework.
           # --update-with-all-dependencies allows Composer to update locked

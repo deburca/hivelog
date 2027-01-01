@@ -14,14 +14,17 @@ use Drupal\user\Entity\Role;
  * same commit — with `ApiClient` create access staying
  * `administer hivelog`-only, the entity's owner is always an admin
  * already covered by `edit any`/`delete any api client`, so neither
- * permission was ever reachable through the UI. `user_role_revoke_permissions()`
+ * permission was ever reachable through the UI. `revokePermission()`
  * is a no-op for a role that doesn't have the permission, so this is
  * safe to run unconditionally against every role.
  */
 function collective_update_10001(&$sandbox) {
   $permissions = ['edit own api client', 'delete own api client'];
   foreach (Role::loadMultiple() as $role) {
-    user_role_revoke_permissions($role->id(), $permissions);
+    foreach ($permissions as $permission) {
+      $role->revokePermission($permission);
+    }
+    $role->save();
   }
 
   return t('Revoked the removed edit own/delete own api client permissions from every role.');
