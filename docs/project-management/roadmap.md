@@ -2,18 +2,18 @@
 type: roadmap
 tags: [hivelog/roadmap]
 status: living
-updated: 2026-11-23
+updated: 2027-01-01
 ---
 # 🐝 Hivelog Roadmap
 A living roadmap derived from the projects, tasks, decisions, and releases in
 this vault. Sequencing is driven by dependencies and completed work rather than
-fixed dates. Last refreshed **2026-11-25**.
+fixed dates. Last refreshed **2027-01-01**.
 ## Where things stand
-280 tasks: **217 done**, 1 in-progress, 1 review, 47 backlog, 10
+281 tasks: **218 done**, 1 in-progress, 1 review, 47 backlog, 10
 deferred, 4 dropped. 28 projects: **12 done**, 5 active, **9 planning**, 1
 backlog, 1 dropped. 52 decisions: 50 accepted, 2 proposed
 ([[0083-ai-assisted-apiary-insights]], [[0109-entitlement-interface-commerce-gating]]).
-The latest release is **4.5.1** (2026-11-25), applied on the hvg site and on the demo site. HiveLog
+The latest release is **4.5.2** (2027-01-01); 4.5.1 is the latest recorded as applied on the hvg and demo sites. HiveLog
 is hosted and tested on hvg (`hivelog.eu`); see AGENTS.md.
 Since the last refresh (2.4.0, 2026-10-04) the module went through three major
 versions. The market-survey work and the November audit
@@ -54,6 +54,8 @@ Each has its own note in `releases/`.
 - **[[4.5.1]]** (2026-11-25): **consistent field labels** (task 0297, ADR-0112: sentence case, "Photos", "Weight (kg)",
   the observation's "Laying or moving on the comb", a queen has a name), the two inspection layout fixes, and sign-out
   without simple_oauth's deprecated `getConsumer()`. Applied on hvg and the demo site.
+- **[[4.5.2]]** (2027-01-01): restores the stored definition of the inspection's disease signs (task 0308,
+  `hivelog_update_10044`) and fixes two older update hooks.
 ## Active projects
 - **[[sensor-data-collection]]** — the software chain ships; what is left is
   physical. [[0079-pilot-weight-sensor-hardware-build]] is `in-progress`.
@@ -163,7 +165,7 @@ and [[0055-embed-required-items-and-expected-yield-in-calendar-action-edit-form]
 ## Current state
 ```mermaid
 flowchart LR
-  Rel(["4.5.1 released<br/>2026-11-25"])
+  Rel(["4.5.2 released<br/>2027-01-01"])
   Audit(["beekeeper audit<br/>2026-11-14"]) --> A278["0278 supers"]
   Audit --> A275["0275 vocabulary<br/>0276 navigation"]
   Rel --> Q["qr-hive-labels"] --> E["data export"] --> T["treatment register"]
