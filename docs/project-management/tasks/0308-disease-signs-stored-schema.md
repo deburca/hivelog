@@ -1,13 +1,13 @@
 ---
 type: task
 tags: [hivelog/task]
-status: in-progress
+status: done
 priority: medium
 project:
 area: entity
 created: 2027-01-01
 branch: fix/0308-disease-signs-schema-record
-release:
+release: 4.5.2
 depends-on: []
 blocked-by:
 ---
@@ -22,8 +22,8 @@ On hivelog.ddev.site the status report showed "Mismatched entity and/or field de
 - [x] `hivelog_update_10044` finishes the queued purge, then writes the stored schema again; values are kept
 - [x] Works both before and after cron has purged (`DiseaseSignsSchemaUpdateTest`)
 - [x] phpcs clean; new kernel tests pass
-- [ ] phpstan and the full kernel suite (CI)
-- [ ] Released and applied on hivelog.eu
+- [x] phpstan and the full kernel suite (CI)
+- [ ] Released and applied on hivelog.eu (tracked in the [[4.5.2]] release note)
 
 ## Related
 - [[0279-quick-inspection-and-colony-strength]]
