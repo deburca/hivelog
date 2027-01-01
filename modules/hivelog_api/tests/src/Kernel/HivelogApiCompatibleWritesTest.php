@@ -10,6 +10,7 @@ use Drupal\hivelog_api\HivelogApiResources;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\Exception\RequestExceptionInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -312,8 +313,9 @@ class HivelogApiCompatibleWritesTest extends HivelogApiKernelTestBase {
         $response = $this->send($path, 'application/json', $this->notesJson($mine->uuid(), 'Sneaky'), $this->me, [], ['X-HTTP-Method-Override' => $method]);
         $this->assertContains($response['status'], [400, 404, 405, 415], "Override '$method': " . $response['raw']);
       }
-      catch (BadRequestHttpException) {
-        // Drupal's sanitiser refused it, which is a 400 on a real site.
+      catch (BadRequestHttpException | RequestExceptionInterface) {
+        // Refused before routing (Drupal's sanitiser, or Symfony for a value
+        // that is no method name), which is a 400 on a real site.
       }
       $this->assertNotSame('Sneaky', $this->storedNotes($mine->id()), "Override '$method' did not edit.");
     }

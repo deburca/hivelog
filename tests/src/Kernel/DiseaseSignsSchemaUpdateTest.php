@@ -6,6 +6,7 @@ namespace Drupal\Tests\hivelog\Kernel;
 
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\Field\FieldPurger;
+use Drupal\hivelog\Entity\HiveInspection;
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -120,7 +121,9 @@ class DiseaseSignsSchemaUpdateTest extends KernelTestBase {
     $storage = \Drupal::entityTypeManager()->getStorage('hive_inspection');
     $storage->resetCache();
     $inspections = $storage->loadMultiple();
-    $this->assertSame('nosema', reset($inspections)->get('disease_signs')->value);
+    $inspection = reset($inspections);
+    $this->assertInstanceOf(HiveInspection::class, $inspection);
+    $this->assertSame('nosema', $inspection->get('disease_signs')->value);
   }
 
 }
