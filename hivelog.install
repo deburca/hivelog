@@ -15,6 +15,7 @@ use Drupal\hivelog\Entity\HiveActionLog;
 use Drupal\hivelog\Entity\HiveInspection;
 use Drupal\hivelog\Entity\InventoryItem;
 use Drupal\hivelog\Entity\InventoryPurchase;
+use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
 
 /**
