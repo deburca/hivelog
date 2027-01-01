@@ -23,7 +23,7 @@ On hivelog.ddev.site the status report showed "Mismatched entity and/or field de
 - [x] Works both before and after cron has purged (`DiseaseSignsSchemaUpdateTest`)
 - [x] phpcs clean; new kernel tests pass
 - [x] phpstan and the full kernel suite (CI)
-- [ ] Released and applied on hivelog.eu (tracked in the [[4.5.2]] release note)
+- [x] Released and applied on hivelog.eu ([[4.5.2]])
 
 ## Related
 - [[0279-quick-inspection-and-colony-strength]]
