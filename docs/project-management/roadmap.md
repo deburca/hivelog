@@ -13,7 +13,7 @@ fixed dates. Last refreshed **2027-01-01**.
 deferred, 4 dropped. 28 projects: **12 done**, 5 active, **9 planning**, 1
 backlog, 1 dropped. 52 decisions: 50 accepted, 2 proposed
 ([[0083-ai-assisted-apiary-insights]], [[0109-entitlement-interface-commerce-gating]]).
-The latest release is **4.5.2** (2027-01-01); 4.5.1 is the latest recorded as applied on the hvg and demo sites. HiveLog
+The latest release is **4.5.2** (2027-01-01); applied on the hvg site (the demo site has 4.5.1). HiveLog
 is hosted and tested on hvg (`hivelog.eu`); see AGENTS.md.
 Since the last refresh (2.4.0, 2026-10-04) the module went through three major
 versions. The market-survey work and the November audit
@@ -55,7 +55,7 @@ Each has its own note in `releases/`.
   the observation's "Laying or moving on the comb", a queen has a name), the two inspection layout fixes, and sign-out
   without simple_oauth's deprecated `getConsumer()`. Applied on hvg and the demo site.
 - **[[4.5.2]]** (2027-01-01): restores the stored definition of the inspection's disease signs (task 0308,
-  `hivelog_update_10044`) and fixes two older update hooks.
+  `hivelog_update_10044`) and fixes two older update hooks. Applied on hvg.
 ## Active projects
 - **[[sensor-data-collection]]** — the software chain ships; what is left is
   physical. [[0079-pilot-weight-sensor-hardware-build]] is `in-progress`.
